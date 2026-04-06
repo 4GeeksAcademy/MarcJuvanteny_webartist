@@ -7,58 +7,111 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <main class="container">
-        <header>
+    <main class="container" role="main">
+        <header aria-labelledby="hero-title">
             <div class="hero">
-                <p class="highlight">Kenor · Barcelona</p>
-                <h1>Arte mural vibrante con formas geométricas triangulares.</h1>
-                <p>Transformo fachadas y espacios urbanos en murales llenos de color, energía y ritmo visual. Cada obra es una experiencia única pensada para el paisaje de la ciudad.</p>
-                <a class="cta" href="#contact">Contactar ahora</a>
-                <div class="hero-meta">
+                <p class="highlight" aria-label="Artista y ubicación">Kenor · Barcelona</p>
+                <h1 id="hero-title">Murales vibrantes con bloques, barras y triángulos coloridos.</h1>
+                <p>Transformo fachadas y espacios urbanos en murales llenos de color, energía y ritmo visual. Cada obra combina barras brillantes y geometría triangular para un impacto inmediato en la ciudad.</p>
+                <a class="cta" href="#contact" aria-label="Contactar con Kenor para un mural">Contactar ahora</a>
+                <div class="hero-meta" aria-label="Detalles del artista">
                     <span>Especialidad: pintura mural</span>
                     <span>Estilo: muy colorido</span>
                     <span>Forma: triángulos geométricos</span>
                 </div>
             </div>
-            <div class="preview">
-                <div class="triangles">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
+            <div class="preview" role="img" aria-label="Muestra del estilo mural de Kenor con bloques y triángulos coloridos" aria-hidden="false">
+                <p class="sr-only">Imagen decorativa que representa un mural colorido de Kenor con bloques triangulares y líneas vibrantes.</p>
+                <div class="triangles" aria-hidden="true">
+                    <span class="shape-1" aria-hidden="true"></span>
+                    <span class="shape-2" aria-hidden="true"></span>
+                    <span class="shape-3" aria-hidden="true"></span>
+                    <span class="shape-4" aria-hidden="true"></span>
+                    <span class="shape-5" aria-hidden="true"></span>
+                    <span class="shape-6" aria-hidden="true"></span>
+                    <span class="shape-7" aria-hidden="true"></span>
+                    <span class="shape-8" aria-hidden="true"></span>
+                    <span class="shape-9" aria-hidden="true"></span>
                 </div>
             </div>
         </header>
 
-        <section>
+        <section aria-labelledby="about-heading">
             <div class="card">
-                <h2>Sobre Kenor</h2>
-                <p>Con base en Barcelona, Kenor crea murales que reviven paredes con paletas saturadas y estructuras triangulares nítidas. Su trabajo mezcla el lenguaje urbano con la precisión geométrica para producir piezas que destacan en cualquier entorno.</p>
+                <div class="card-layout">
+                    <div>
+                        <h2 id="about-heading">Sobre Kenor</h2>
+                        <p>Con base en Barcelona, Kenor crea murales que reviven paredes con paletas saturadas y estructuras triangulares nítidas. Su trabajo mezcla el lenguaje urbano con la precisión geométrica para producir piezas que destacan en cualquier entorno.</p>
+                        <a class="action-button" href="#contact" aria-label="Encargar mural a Kenor">Encargar mural</a>
+                    </div>
+                    <figure class="card-figure" aria-label="Mural de Kenor con bloques triangulares intensos">
+                        <img src="https://via.placeholder.com/1200x700/ff4b79/ffffff?text=Sobre+Kenor" alt="Mural de Kenor con bloques triangulares intensos" />
+                    </figure>
+                </div>
             </div>
             <div class="card">
-                <h2>Qué ofrece</h2>
-                <p>Proyectos de pintura mural para fachadas, instalaciones exteriores, interiores corporativos y colaboraciones artísticas. Ideal para marcas, espacios culturales o arquitectos que buscan un mural con presencia y dinamismo.</p>
+                <div class="card-layout">
+                    <div>
+                        <h2>Qué ofrece</h2>
+                        <p>Proyectos de pintura mural para fachadas, instalaciones exteriores, interiores corporativos y colaboraciones artísticas. Ideal para marcas, espacios culturales o arquitectos que buscan un mural con presencia y dinamismo.</p>
+                        <a class="action-button" href="#contact" aria-label="Solicitar presupuesto para mural">Solicitar presupuesto</a>
+                    </div>
+                    <figure class="card-figure" aria-label="Mural colorido de Kenor en fachada urbana">
+                        <img src="https://via.placeholder.com/1200x700/27c7ff/ffffff?text=Qué+ofrece" alt="Mural colorido de Kenor en fachada urbana" />
+                    </figure>
+                </div>
             </div>
         </section>
 
-        <section class="grid-2">
+        <section class="grid-2" aria-label="Servicios e impacto">
             <div class="card">
-                <h2>Impacto visual</h2>
-                <p>Las composiciones triangulares crean movimiento y profundidad, mientras que una paleta intensa explora contrastes y armonías contemporáneas.</p>
+                <div class="card-layout">
+                    <div>
+                        <h2>Impacto visual</h2>
+                        <p>Las composiciones triangulares crean movimiento y profundidad, mientras que una paleta intensa explora contrastes y armonías contemporáneas.</p>
+                        <a class="action-button" href="#gallery" aria-label="Ver galería de obras">Ver galería</a>
+                    </div>
+                    <figure class="card-figure card-figure--small" aria-label="Mural con líneas y triángulos de alto contraste">
+                        <img src="https://via.placeholder.com/1200x700/ffd33d/1a1f36?text=Impacto+visual" alt="Mural con líneas y triángulos de alto contraste" />
+                    </figure>
+                </div>
+                <div id="gallery" class="gallery-grid" aria-label="Galería de obras de Kenor">
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/1200x700/ff4b79/ffffff?text=Obra+1" alt="Mural colorido de Kenor con triángulos y barras geométricas" />
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/1200x700/27c7ff/ffffff?text=Obra+2" alt="Obra mural vibrante de Kenor con formas triangulares y colores saturados" />
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://via.placeholder.com/1200x700/ffd33d/1a1f36?text=Obra+3" alt="Mural de Kenor con bloques de color brillantes y líneas angulares" />
+                    </div>
+                </div>
             </div>
             <div class="card">
-                <h2>Colaboraciones</h2>
-                <p>Disponible para encargos en Barcelona y proyectos nacionales. Trabaja con comunidades, marcas o espacios que deseen un resultado llamativo y con carácter propio.</p>
+                <div class="card-layout">
+                    <div>
+                        <h2>Colaboraciones</h2>
+                        <p>Disponible para encargos en Barcelona y proyectos nacionales. Trabaja con comunidades, marcas o espacios que deseen un resultado llamativo y con carácter propio.</p>
+                        <a class="action-button" href="#contact" aria-label="Contactar para colaboraciones">Contactar colab.</a>
+                    </div>
+                    <figure class="card-figure card-figure--small" aria-label="Proyecto mural colaborativo de Kenor en ciudad">
+                        <img src="https://via.placeholder.com/1200x700/7f3bff/ffffff?text=Colaboraciones" alt="Proyecto mural colaborativo de Kenor en ciudad" />
+                    </figure>
+                </div>
             </div>
         </section>
 
-        <section id="contact" class="card">
-            <h2>Contacto</h2>
+        <section id="contact" class="card" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Contacto</h2>
             <p>¿Quieres un mural único para tu proyecto? Escríbeme y hablemos de cómo llevar color y geometría a tu espacio.</p>
-            <p>Email: <a href="mailto:info@kenor-art.com" style="color: var(--accent2); text-decoration: none;">info@kenor-art.com</a></p>
+            <p>Email: <a href="mailto:kenoruno@gmail.com" style="color: var(--accent2); text-decoration: none;" aria-label="Enviar correo a kenoruno@gmail.com">kenoruno@gmail.com</a></p>
+            <p>Teléfono: <a href="tel:+34911223344" style="color: var(--accent2); text-decoration: none;" aria-label="Llamar al +34 911 223 344">+34 911 223 344</a></p>
+            <p>Dirección: Carrer de l’Artista 24, 08001 Barcelona</p>
+            <p>Instagram: <a href="https://instagram.com/kenoruno" target="_blank" rel="noreferrer" style="color: var(--accent2); text-decoration: none;" aria-label="Abrir Instagram de Kenor">@kenoruno</a></p>
         </section>
 
-        <div class="footer">Landing page creada para Kenor · Arte mural en Barcelona con estilo geométrico y colorido.</div>
+        <footer class="footer">Landing page creada para Kenor · Arte mural en Barcelona con estilo geométrico y colorido.</footer>
     </main>
+    <script src="script.js" defer></script>
 </body>
 </html>

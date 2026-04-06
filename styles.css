@@ -38,6 +38,7 @@ header {
 .hero h1 {
     font-size: clamp(3rem, 6vw, 5rem);
     letter-spacing: -0.05em;
+    line-height: 1.05;
     margin-bottom: 1rem;
 }
 .hero p {
@@ -77,53 +78,61 @@ header {
 .preview {
     position: relative;
     min-height: 420px;
-    background: linear-gradient(135deg, rgba(255,107,95,0.28), rgba(68,216,255,0.12));
+    background: linear-gradient(135deg, #0b1525 0%, #161f40 100%);
     border: 1px solid rgba(255,255,255,0.08);
     border-radius: 2rem;
     overflow: hidden;
     box-shadow: 0 30px 80px rgba(0,0,0,0.28);
+    padding: 1.2rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
 }
 .preview::before,
 .preview::after {
     content: "";
     position: absolute;
     border-radius: 48% 52% 42% 58% / 52% 50% 50% 48%;
-    opacity: 0.55;
+    opacity: 0.42;
 }
 .preview::before {
-    width: 220px;
-    height: 220px;
-    top: 10%;
-    left: -8%;
-    background: rgba(255,255,255,0.12);
-    transform: rotate(26deg);
-}
-.preview::after {
     width: 260px;
     height: 260px;
-    bottom: -6%;
+    top: 8%;
+    left: -8%;
+    background: rgba(255,255,255,0.08);
+    transform: rotate(22deg);
+}
+.preview::after {
+    width: 220px;
+    height: 220px;
+    bottom: -8%;
     right: -6%;
-    background: rgba(68,216,255,0.15);
-    transform: rotate(-16deg);
+    background: rgba(68,216,255,0.12);
+    transform: rotate(-20deg);
 }
 .triangles {
-    position: absolute;
-    inset: 0;
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    padding: 2rem;
-}
-.triangles span {
-    display: block;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 120px;
+    gap: 0.85rem;
     width: 100%;
     height: 100%;
-    mask-image: linear-gradient(135deg, transparent 20%, black 20%, black 80%, transparent 80%);
-    background: linear-gradient(145deg, #ff4c5b, #ffa14f 30%, #2fd1ff 70%);
-    border-radius: 1rem;
-    transform: skewX(-14deg);
-    box-shadow: 0 18px 30px rgba(0,0,0,0.18);
 }
+.triangles span {
+    border-radius: 1.25rem;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 18px 50px rgba(0,0,0,0.16);
+}
+.triangles .shape-1 { clip-path: polygon(0 0, 100% 0, 100% 100%); background: linear-gradient(135deg, #f13462 0%, #ff9b2a 100%); }
+.triangles .shape-2 { clip-path: polygon(0 0, 100% 0, 0 100%); background: linear-gradient(135deg, #20d6ff 0%, #913cff 100%); }
+.triangles .shape-3 { clip-path: polygon(100% 0, 100% 100%, 0 100%); background: linear-gradient(135deg, #ffd33d 0%, #ff5c8a 100%); }
+.triangles .shape-4 { clip-path: polygon(0 0, 100% 0, 100% 50%, 0 100%); background: linear-gradient(135deg, #ff4b79 0%, #2ee7ff 100%); }
+.triangles .shape-5 { clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%); background: linear-gradient(135deg, #6a00ff 0%, #00d6ff 100%); }
+.triangles .shape-6 { clip-path: polygon(0 0, 100% 20%, 100% 100%, 0 100%); background: linear-gradient(135deg, #ffe12a 0%, #ff6832 100%); }
+.triangles .shape-7 { clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%); background: linear-gradient(135deg, #35d6be 0%, #ff5c3a 100%); }
+.triangles .shape-8 { clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%); background: linear-gradient(135deg, #7f3bff 0%, #5ce4ff 100%); }
+.triangles .shape-9 { clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%); background: linear-gradient(135deg, #ffcc3f 0%, #ff4690 100%); }
 section {
     margin-top: 5rem;
     display: grid;
@@ -141,12 +150,93 @@ section {
     padding: 2rem;
     backdrop-filter: blur(10px);
 }
+.js-reveal .card,
+.js-reveal .hero,
+.js-reveal .preview,
+.js-reveal .gallery-item,
+.js-reveal .card-figure {
+    opacity: 0;
+    transform: translateX(-30px) scale(0.98);
+    transition: opacity 0.85s ease, transform 0.85s ease, mask-image 0.85s ease;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.18) 20%, rgba(0,0,0,0.9) 45%, rgba(0,0,0,1) 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.18) 20%, rgba(0,0,0,0.9) 45%, rgba(0,0,0,1) 100%);
+}
+.animate-visible {
+    opacity: 1 !important;
+    transform: translateX(0) scale(1) !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+}
 .card h2 {
     margin-bottom: 1rem;
     font-size: 1.4rem;
 }
 .card p {
     color: var(--muted);
+}
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.25rem;
+    padding: 0.95rem 1.4rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(255,107,95,0.95), rgba(68,216,255,0.95));
+    color: #111827;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.action-button:hover,
+.action-button:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 30px rgba(0,0,0,0.18);
+}
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+.gallery-item {
+    border-radius: 1.5rem;
+    overflow: hidden;
+    min-height: 220px;
+    background: #111a35;
+}
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.card-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 300px);
+    gap: 1.5rem;
+    align-items: start;
+}
+.card-figure {
+    border-radius: 1.75rem;
+    overflow: hidden;
+    min-height: 220px;
+    max-height: 320px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.14);
+    background: #111a35;
+}
+.card-figure--small {
+    max-width: 280px;
+    min-height: 180px;
+    max-height: 220px;
+}
+.card-figure--small img {
+    object-fit: cover;
+}
+.card-figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 .highlight {
     color: #ffb86c;
@@ -156,6 +246,22 @@ section {
     text-align: center;
     color: #7f8fa5;
     font-size: 0.95rem;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+@media (max-width: 900px) {
+    .card-layout {
+        grid-template-columns: 1fr;
+    }
 }
 @media (max-width: 900px) {
     header {
